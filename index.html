@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F3F0E8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Meditation">
+  <title>Meditations-Timer</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="device" id="app">
+  <div class="statusbar" aria-hidden="true">
+    <span id="sb-time">9:41</span><span class="island"></span>
+    <span class="sb-icons"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i><span class="sb-battery"></span></span>
+  </div>
+
+  <!-- ============ TIMER (home) ============ -->
+  <main class="screen is-active" id="home" aria-label="Timer">
+    <header class="home-head">
+      <div>
+        <p class="greeting" id="greeting">Guten Tag</p>
+        <h1 class="title">Zeit für dich</h1>
+      </div>
+      <button class="icon-btn" id="bell" aria-label="Erinnerungen"></button>
+    </header>
+
+    <div class="weekstrip" id="weekstrip" aria-label="Diese Woche"></div>
+
+    <section class="timer-card" aria-label="Dauer wählen">
+      <p class="eyebrow">Dauer</p>
+      <div class="dial">
+        <button class="step" id="minus" aria-label="Eine Minute weniger"></button>
+        <button class="dial-value" id="dial-value" aria-label="Dauer manuell eingeben">
+          <span class="dial-num" id="dial-min">20</span>
+          <span class="dial-unit" id="dial-unit">Minuten</span>
+        </button>
+        <button class="step" id="plus" aria-label="Eine Minute mehr"></button>
+      </div>
+      <div class="chips" id="presets" role="radiogroup" aria-label="Schnellwahl"></div>
+      <button class="btn-primary" id="start"></button>
+    </section>
+
+    <section class="guide-card" id="guide" aria-label="Aufbau-Vorschlag"></section>
+  </main>
+
+  <!-- ============ VERLAUF ============ -->
+  <main class="screen" id="stats" aria-label="Verlauf">
+    <header class="page-head"><p class="eyebrow">Deine Routine</p><h1 class="title">Verlauf</h1></header>
+    <div id="stats-body"></div>
+  </main>
+
+  <!-- ============ EINSTELLUNGEN ============ -->
+  <main class="screen" id="settings" aria-label="Einstellungen">
+    <header class="page-head"><p class="eyebrow">Anpassen</p><h1 class="title">Einstellungen</h1></header>
+    <div id="settings-body"></div>
+  </main>
+
+  <nav class="tabbar" aria-label="Navigation">
+    <div class="tabs">
+      <button class="tab is-active" data-go="home" aria-label="Timer"><span>Timer</span></button>
+      <button class="tab" data-go="stats" aria-label="Verlauf"><span>Verlauf</span></button>
+      <button class="tab" data-go="settings" aria-label="Einstellungen"><span>Einstellungen</span></button>
+    </div>
+  </nav>
+
+  <!-- ============ LAUFENDE MEDITATION ============ -->
+  <section class="overlay" id="session" aria-label="Laufende Meditation">
+    <header class="session-head">
+      <p class="eyebrow">Meditation</p>
+      <h2 class="title" id="session-title">20 Minuten</h2>
+    </header>
+    <div class="ring-wrap">
+      <div class="breath"></div>
+      <svg class="ring" viewBox="0 0 300 300" aria-hidden="true">
+        <circle class="ring-track" cx="150" cy="150" r="140"/>
+        <circle class="ring-prog" id="ring-prog" cx="150" cy="150" r="140"/>
+      </svg>
+      <div class="ring-text" role="timer" aria-live="off">
+        <div class="time" id="remaining">20:00</div>
+        <div class="sub">verbleibend</div>
+      </div>
+    </div>
+    <p class="session-hint" id="session-hint">Atme ruhig ein und aus.</p>
+    <div class="controls">
+      <div class="ctrl-col"><button class="ctrl" id="stop" aria-label="Meditation beenden"></button><span class="ctrl-cap">Beenden</span></div>
+      <button class="ctrl ctrl-main" id="pause" aria-label="Pausieren"></button>
+      <div class="ctrl-col"><button class="ctrl" id="extend" aria-label="Eine Minute hinzufügen"></button><span class="ctrl-cap">+1 Min</span></div>
+    </div>
+  </section>
+
+  <!-- ============ ABSCHLUSS ============ -->
+  <section class="overlay" id="done" aria-label="Meditation abgeschlossen">
+    <div class="done-body">
+      <div id="done-illu"></div>
+      <h2 class="done-title" id="done-title">Schön, dass du dir die Zeit genommen hast.</h2>
+      <p class="done-sub" id="done-sub"></p>
+      <div class="tiles" id="done-tiles"></div>
+    </div>
+    <button class="btn-primary" id="done-close">Fertig</button>
+  </section>
+
+  <div class="scrim" id="scrim"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="home-indicator" aria-hidden="true"></div>
+</div>
+
+<script src="js/store.js"></script>
+<script src="js/timer.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
